@@ -1,3 +1,3 @@
-# okx-api-sdk
+# websocket-beautify-sdk
 
-okx-api-sdk
+websocket-beautify-sdk
