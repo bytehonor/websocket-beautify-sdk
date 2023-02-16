@@ -3,7 +3,6 @@ package com.bytehonor.sdk.beautify.websocket.client;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.beautify.okhttp.client.OkHttpBeautifyClient;
 import com.bytehonor.sdk.beautify.websocket.exception.OkxApiSdkException;
 import com.bytehonor.sdk.beautify.websocket.listener.DefaultWssListener;
 import com.bytehonor.sdk.beautify.websocket.listener.WssListener;
@@ -61,7 +60,7 @@ public class WebSocketClient {
 //                            new InetSocketAddress(OkxWssConstants.PROXY_IP, OkxWssConstants.PROXY_PORT))) // 增加代理
 //                    .build();
 //        }
-        return OkHttpBeautifyClient.build();
+        return OkHttpClientBuilder.build();
     }
 
     /**
