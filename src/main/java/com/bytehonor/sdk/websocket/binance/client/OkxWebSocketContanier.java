@@ -19,7 +19,7 @@ public final class OkxWebSocketContanier {
 
     private static final Logger LOG = LoggerFactory.getLogger(OkxWebSocketContanier.class);
 
-    private WssContainer client;
+    private WebSocketClient client;
 
     private final OkxWssSubscribeArgHolder holder;
 
@@ -53,7 +53,7 @@ public final class OkxWebSocketContanier {
 
         LOG.info("connect begin ...");
         if (getInstance().client == null) {
-            getInstance().client = new WssContainer(OkxConstants.WEB_SOCKET_PUBLIC, listener);
+            getInstance().client = new WebSocketClient(OkxConstants.WEB_SOCKET_PUBLIC, listener);
         }
 
         doConnect();

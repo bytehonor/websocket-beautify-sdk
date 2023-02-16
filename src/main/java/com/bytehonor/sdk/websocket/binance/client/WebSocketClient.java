@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.beautify.okhttp.client.OkHttpBeautifyClient;
 import com.bytehonor.sdk.websocket.binance.exception.OkxApiSdkException;
+import com.bytehonor.sdk.websocket.binance.listener.DefaultWssListener;
 import com.bytehonor.sdk.websocket.binance.listener.WssListener;
 import com.bytehonor.sdk.websocket.binance.listener.WssListenerHelper;
 import com.bytehonor.sdk.websocket.binance.util.WssUtils;
@@ -24,9 +25,9 @@ import okio.ByteString;
  * @author lijianqiang
  *
  */
-public class WssContainer {
+public class WebSocketClient {
 
-    private static final Logger LOG = LoggerFactory.getLogger(WssContainer.class);
+    private static final Logger LOG = LoggerFactory.getLogger(WebSocketClient.class);
 
     private static final int NORMAL_CLOSURE_STATUS = 1000;
 
@@ -42,7 +43,11 @@ public class WssContainer {
 
 //    private final ScheduledExecutorService service = Executors.newSingleThreadScheduledExecutor();
 
-    public WssContainer(String url, WssListener listener) {
+    public WebSocketClient(String url) {
+        this(url, new DefaultWssListener());
+    }
+
+    public WebSocketClient(String url, WssListener listener) {
         this.url = url;
         this.listener = listener;
         this.client = build();
