@@ -1,0 +1,64 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+
+group = 'com.bytehonor.sdk'
+version = '0.1.0'
+sourceCompatibility = 1.8
+
+[compileJava, compileTestJava, javadoc]*.options*.encoding = 'UTF-8'
+
+configurations {
+    developmentOnly
+    runtimeClasspath {
+        extendsFrom developmentOnly
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url "https://maven.huajietaojin.cn/repository/bytehonor/" }
+}
+
+
+dependencies {
+    api('com.bytehonor.sdk:spring-lang-sdk:0.4.4')
+    api('com.bytehonor.sdk:okhttp-beautify-sdk:1.8.1')
+    api('org.apache.commons:commons-compress:1.21')
+    implementation('org.slf4j:slf4j-api:1.7.36')
+    implementation('ch.qos.logback:logback-classic:1.2.11')
+    testImplementation('junit:junit:4.13.2')
+}
+
+jar {
+    manifest {
+        attributes('Implementation-Title': project.name,
+                   'Implementation-Version': project.version)
+    }
+}
+
+java {
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            //指定要上传的maven私服仓库
+            url = "https://maven.huajietaojin.cn/repository/bytehonor/"
+            //认证用户和密码
+            credentials {
+                username 'bytehonor'
+                password 'permit'
+            }
+        }
+    }
+}
+

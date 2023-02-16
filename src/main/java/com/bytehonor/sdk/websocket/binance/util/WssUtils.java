@@ -1,0 +1,45 @@
+package com.bytehonor.sdk.websocket.binance.util;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+
+import org.apache.commons.compress.compressors.deflate64.Deflate64CompressorInputStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class WssUtils {
+
+    private static final Logger LOG = LoggerFactory.getLogger(WssUtils.class);
+
+    /**
+     * 解压函数 Decompression function
+     *
+     * @param bytes
+     * @return
+     */
+    public static String uncompress(final byte[] bytes) {
+        Deflate64CompressorInputStream zin = null;
+        try {
+            final ByteArrayOutputStream out = new ByteArrayOutputStream();
+            final ByteArrayInputStream in = new ByteArrayInputStream(bytes);
+            zin = new Deflate64CompressorInputStream(in);
+            final byte[] buffer = new byte[1024];
+            int offset;
+            while (-1 != (offset = zin.read(buffer))) {
+                out.write(buffer, 0, offset);
+            }
+            return out.toString();
+        } catch (final IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (zin != null) {
+                    zin.close();
+                }
+            } catch (IOException e) {
+                LOG.error("close", e);
+            }
+        }
+    }
+}
