@@ -4,7 +4,10 @@ public interface WssListener {
 
     public void onOpen();
 
+    public void onMessage(String text);
+
     public void onClosed();
 
-    public void onError(Throwable t);
+    public void onFailure(Throwable t);
+
 }

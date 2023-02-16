@@ -17,6 +17,17 @@ public class WssListenerHelper {
         }
     }
 
+    public static void onMessage(WssListener listener, String text) {
+        try {
+            if (listener != null) {
+                listener.onMessage(text);
+            }
+        } catch (Exception e) {
+            LOG.error("onOpen", e);
+        }
+
+    }
+
     public static void onClosed(WssListener listener) {
         try {
             if (listener != null) {
@@ -27,13 +38,14 @@ public class WssListenerHelper {
         }
     }
 
-    public static void onError(WssListener listener, Throwable error) {
+    public static void onFailure(WssListener listener, Throwable error) {
         try {
             if (listener != null) {
-                listener.onError(error);
+                listener.onFailure(error);
             }
         } catch (Exception e) {
-            LOG.error("onError", e);
+            LOG.error("onFailure", e);
         }
     }
+
 }

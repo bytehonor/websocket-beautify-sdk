@@ -5,7 +5,6 @@ import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.beautify.okhttp.client.OkHttpBeautifyClient;
 import com.bytehonor.sdk.websocket.binance.exception.OkxApiSdkException;
-import com.bytehonor.sdk.websocket.binance.hanlder.WssMessageHandler;
 import com.bytehonor.sdk.websocket.binance.listener.WssListener;
 import com.bytehonor.sdk.websocket.binance.listener.WssListenerHelper;
 import com.bytehonor.sdk.websocket.binance.util.WssUtils;
@@ -96,7 +95,7 @@ public class WssContainer {
                 if (LOG.isDebugEnabled()) {
                     LOG.debug("onMessage msg:{}", text);
                 }
-                WssMessageHandler.handle(text);
+                WssListenerHelper.onMessage(listener, text);
             }
 
             @Override
@@ -117,7 +116,7 @@ public class WssContainer {
             public void onFailure(WebSocket webSocket, Throwable t, Response response) {
                 LOG.error("onFailure, error:{}", t.getMessage());
                 connected = false;
-                WssListenerHelper.onError(listener, t);
+                WssListenerHelper.onFailure(listener, t);
             }
 
             @Override
