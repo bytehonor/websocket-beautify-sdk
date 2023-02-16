@@ -4,19 +4,19 @@ package com.bytehonor.sdk.beautify.websocket.exception;
  * @author lijianqiang
  *
  */
-public class OkxApiSdkException extends RuntimeException {
+public class WebSocketBeautifyException extends RuntimeException {
 
     private static final long serialVersionUID = -4424438025889240187L;
 
-    public OkxApiSdkException() {
+    public WebSocketBeautifyException() {
         super();
     }
 
-    public OkxApiSdkException(String message) {
+    public WebSocketBeautifyException(String message) {
         super(message);
     }
 
-    public OkxApiSdkException(Exception cause) {
+    public WebSocketBeautifyException(Exception cause) {
         super(cause);
     }
 }
