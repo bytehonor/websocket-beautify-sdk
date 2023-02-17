@@ -1,14 +1,7 @@
 package com.bytehonor.sdk.beautify.websocket.client;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import com.bytehonor.sdk.lang.spring.thread.Sleeping;
-import com.bytehonor.sdk.lang.spring.util.JacksonUtils;
 
 public class WebSocketClientTest {
 
@@ -16,7 +9,7 @@ public class WebSocketClientTest {
 
     public static WebSocketClient CONTAINER = null;
 
-    @Test
+//    @Test
     public void testConnect() {
         WebSocketClient client = new WebSocketClient("wss://ws-api.binance.com:443/ws-api/v3");
         try {
@@ -25,19 +18,27 @@ public class WebSocketClientTest {
             LOG.error("error", e);
         }
 
-        Sleeping.sleep(1000L * 5);
-
+        try {
+            Thread.sleep(1000L * 5);
+        } catch (Exception e) {
+            LOG.error("sleep", e);
+        }
 //        {
 //            "id": "187d3cb2-942d-484c-8271-4e2141bbadb1",
 //            "method": "time"
 //          }
-        Map<String, String> map = new HashMap<String, String>();
-        map.put("id", "wss-" + System.currentTimeMillis());
-        map.put("method", "time");
-        String json = JacksonUtils.toJson(map);
+//        Map<String, String> map = new HashMap<String, String>();
+//        map.put("id", "wss-" + System.currentTimeMillis());
+//        map.put("method", "time");
+//        String json = JacksonUtils.toJson(map);
+        String json = "{\"method\":\"time\",\"id\":\"wss-1676599231841\"}";
         client.send(json);
 
-        Sleeping.sleep(1000L * 30);
+        try {
+            Thread.sleep(1000L * 30);
+        } catch (Exception e) {
+            LOG.error("sleep", e);
+        }
     }
 
 //    @Test

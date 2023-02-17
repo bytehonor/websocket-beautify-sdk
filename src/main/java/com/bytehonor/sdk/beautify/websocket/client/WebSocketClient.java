@@ -18,10 +18,6 @@ import okhttp3.WebSocketListener;
 import okio.ByteString;
 
 /**
- * https://blog.csdn.net/weixin_37460672/article/details/103236369
- * 
- * https://github.com/a1093826765/virtual
- * 
  * @author lijianqiang
  *
  */
@@ -33,15 +29,11 @@ public class WebSocketClient {
 
     private final String url;
     private final WssHandler handler;
-    private final OkHttpClient client;
+//    private final OkHttpClient client;
     private WebSocket socket = null;
     private boolean connected = false;
 
     private final Object lock;
-
-//    private boolean ping = false;
-
-//    private final ScheduledExecutorService service = Executors.newSingleThreadScheduledExecutor();
 
     public WebSocketClient(String url) {
         this(url, new DefaultWssHandler());
@@ -52,14 +44,13 @@ public class WebSocketClient {
         Objects.requireNonNull(handler, "handler");
         this.url = url;
         this.handler = handler;
-        this.client = OkHttpClientBuilder.build();
+//        this.client = OkHttpClientBuilder.build();
         this.lock = new Object();
     }
 
     /**
      * 与服务器建立连接，参数为服务器的URL connect server
      *
-     * @param url
      */
     public void connect() {
         if (connected) {
@@ -77,6 +68,7 @@ public class WebSocketClient {
         close();
 
         Request request = new Request.Builder().url(url).build();
+        OkHttpClient client = OkHttpClientBuilder.build();
         socket = client.newWebSocket(request, new WebSocketListener() {
             @Override
             public void onOpen(WebSocket webSocket, Response response) {
