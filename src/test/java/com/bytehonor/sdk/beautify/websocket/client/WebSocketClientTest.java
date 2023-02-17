@@ -1,5 +1,6 @@
 package com.bytehonor.sdk.beautify.websocket.client;
 
+import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -9,7 +10,7 @@ public class WebSocketClientTest {
 
     public static WebSocketClient CONTAINER = null;
 
-//    @Test
+    @Test
     public void testConnect() {
         WebSocketClient client = new WebSocketClient("wss://ws-api.binance.com:443/ws-api/v3");
         try {
@@ -35,7 +36,7 @@ public class WebSocketClientTest {
         client.send(json);
 
         try {
-            Thread.sleep(1000L * 30);
+            Thread.sleep(1000L * 60);
         } catch (Exception e) {
             LOG.error("sleep", e);
         }
