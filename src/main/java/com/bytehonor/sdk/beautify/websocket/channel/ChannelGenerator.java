@@ -23,8 +23,7 @@ public class ChannelGenerator {
     }
 
     private String getPrefix() {
-        return new StringBuilder().append(SPL).append(string(4)).append(SPL).append(System.nanoTime()).append(SPL)
-                .toString();
+        return new StringBuilder().append("WS-").append(string(6)).append(SPL).toString();
     }
 
     private String getId() {
