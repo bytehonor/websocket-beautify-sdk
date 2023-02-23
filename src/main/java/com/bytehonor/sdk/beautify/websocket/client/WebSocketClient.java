@@ -5,6 +5,7 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.bytehonor.sdk.beautify.websocket.channel.ChannelGenerator;
 import com.bytehonor.sdk.beautify.websocket.exception.WebSocketBeautifyException;
 import com.bytehonor.sdk.beautify.websocket.handler.DefaultWssHandler;
 import com.bytehonor.sdk.beautify.websocket.handler.WssHandler;
@@ -27,6 +28,7 @@ public class WebSocketClient {
 
     private static final int NORMAL_CLOSURE_STATUS = 1000;
 
+    private final String channel;
     private final String url;
     private final WssHandler handler;
 //    private final OkHttpClient client;
@@ -42,10 +44,11 @@ public class WebSocketClient {
     public WebSocketClient(String url, WssHandler handler) {
         Objects.requireNonNull(url, "url");
         Objects.requireNonNull(handler, "handler");
+        this.channel = ChannelGenerator.id();
         this.url = url;
         this.handler = handler;
-//        this.client = OkHttpClientBuilder.build();
         this.lock = new Object();
+        WebSocketClientHolder.put(this.channel, this);
     }
 
     /**
@@ -72,11 +75,9 @@ public class WebSocketClient {
         socket = client.newWebSocket(request, new WebSocketListener() {
             @Override
             public void onOpen(WebSocket webSocket, Response response) {
-                if (LOG.isDebugEnabled()) {
-                    LOG.debug("onOpen, message:{}", response.message());
-                }
+                LOG.info("onOpen, channel:{}, message:{}", channel, response.message());
                 connected = true;
-                handler.onOpen(webSocket);
+                handler.onOpen(channel);
             }
 
             @Override
@@ -84,28 +85,28 @@ public class WebSocketClient {
                 if (LOG.isDebugEnabled()) {
                     LOG.debug("onMessage msg:{}", text);
                 }
-                handler.onMessage(webSocket, text);
+                handler.onMessage(channel, text);
             }
 
             @Override
             public void onClosing(WebSocket webSocket, int code, String reason) {
-                LOG.info("onClosing, code:{}, reason:{}", code, reason);
+                LOG.info("onClosing, channel:{}, code:{}, reason:{}", channel, code, reason);
                 connected = false;
                 webSocket.close(1000, "Long time not to send and receive messages! ");
             }
 
             @Override
             public void onClosed(WebSocket webSocket, int code, String reason) {
-                LOG.info("onClosed, code:{}, reason:{}", code, reason);
+                LOG.info("onClosed, channel:{}, code:{}, reason:{}", channel, code, reason);
                 connected = false;
-                handler.onClosed();
+                handler.onClosed(channel);
             }
 
             @Override
             public void onFailure(WebSocket webSocket, Throwable t, Response response) {
-                LOG.error("onFailure, error:{}", t.getMessage());
+                LOG.error("onFailure, channel:{}, error:{}", channel, t.getMessage());
                 connected = false;
-                handler.onFailure(t);
+                handler.onFailure(channel, t);
             }
 
             @Override
@@ -118,13 +119,13 @@ public class WebSocketClient {
 
     public void send(String text) {
         if (null != socket && connected) {
-            LOG.info("sendMessage text:{}", text);
+            LOG.info("send text:{}", text);
             socket.send(text);
             return;
         }
-        LOG.error("send no connection!");
+        LOG.error("send failed, disconnect channel:{}", channel);
         connected = false;
-        throw new WebSocketBeautifyException("sendMessage no connection!");
+        throw new WebSocketBeautifyException("send failed, disconnect channel:" + channel);
     }
 
     /**
@@ -134,13 +135,13 @@ public class WebSocketClient {
         if (connected == false) {
             return;
         }
-        LOG.info("closeConnection!");
+        LOG.info("close channel:{}", channel);
         connected = false;
         if (null != socket) {
             try {
                 socket.close(NORMAL_CLOSURE_STATUS, "User close connect !!!");
             } catch (Exception e) {
-                LOG.error("closeConnection error", e);
+                LOG.error("close channel:{} error", channel, e);
             }
         }
     }

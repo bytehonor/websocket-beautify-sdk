@@ -1,15 +1,13 @@
 package com.bytehonor.sdk.beautify.websocket.handler;
 
-import okhttp3.WebSocket;
-
 public interface WssHandler {
 
-    public void onOpen(WebSocket webSocket);
+    public void onOpen(String channel);
 
-    public void onMessage(WebSocket webSocket, String text);
+    public void onMessage(String channel, String text);
 
-    public void onClosed();
+    public void onClosed(String channel);
 
-    public void onFailure(Throwable t);
+    public void onFailure(String channel, Throwable t);
 
 }
