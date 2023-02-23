@@ -31,7 +31,6 @@ public class WebSocketClient {
     private final String channel;
     private final String url;
     private final WssHandler handler;
-//    private final OkHttpClient client;
     private WebSocket socket = null;
     private boolean connected = false;
 
@@ -144,6 +143,10 @@ public class WebSocketClient {
                 LOG.error("close channel:{} error", channel, e);
             }
         }
+    }
+
+    public String getChannel() {
+        return channel;
     }
 
     public boolean isConnected() {
