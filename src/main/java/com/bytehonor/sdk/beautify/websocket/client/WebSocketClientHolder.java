@@ -1,6 +1,9 @@
 package com.bytehonor.sdk.beautify.websocket.client;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -43,6 +46,14 @@ public final class WebSocketClientHolder {
         this.map.remove(channel);
     }
 
+    private List<String> doChannels() {
+        List<String> list = new ArrayList<String>();
+        for (Entry<String, WebSocketClient> entry : map.entrySet()) {
+            list.add(entry.getKey());
+        }
+        return list;
+    }
+
     public static void put(String channel, WebSocketClient client) {
         self().doPut(channel, client);
     }
@@ -53,5 +64,9 @@ public final class WebSocketClientHolder {
 
     public static void remove(String channel) {
         self().doRemove(channel);
+    }
+
+    public static List<String> channels() {
+        return self().doChannels();
     }
 }
