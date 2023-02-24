@@ -57,10 +57,11 @@ public final class WebSocketClient {
      */
     public void connect() {
         if (connected) {
-            LOG.warn("connect already, url:{}", url);
+            LOG.warn("connect already, channel:{}, url:{}", channel, url);
             return;
         }
-        LOG.info("connect begin, url:{}", url);
+
+        LOG.info("connect begin, channel:{}, url:{}", channel, url);
 
         synchronized (lock) {
             doConnect();
@@ -92,7 +93,7 @@ public final class WebSocketClient {
             public void onClosing(WebSocket webSocket, int code, String reason) {
                 LOG.info("onClosing, channel:{}, code:{}, reason:{}", channel, code, reason);
                 connected = false;
-                webSocket.close(1000, "Long time not to send and receive messages! ");
+                webSocket.close(NORMAL_CLOSURE_STATUS, "Long time not to send and receive messages! ");
             }
 
             @Override
