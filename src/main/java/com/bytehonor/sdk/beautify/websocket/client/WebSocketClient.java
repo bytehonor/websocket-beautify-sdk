@@ -5,7 +5,7 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.beautify.websocket.channel.ChannelGenerator;
+import com.bytehonor.sdk.beautify.websocket.channel.WssChannelGenerator;
 import com.bytehonor.sdk.beautify.websocket.exception.WebSocketBeautifyException;
 import com.bytehonor.sdk.beautify.websocket.handler.DefaultWssHandler;
 import com.bytehonor.sdk.beautify.websocket.handler.WssHandler;
@@ -22,7 +22,7 @@ import okio.ByteString;
  * @author lijianqiang
  *
  */
-public class WebSocketClient {
+public final class WebSocketClient {
 
     private static final Logger LOG = LoggerFactory.getLogger(WebSocketClient.class);
 
@@ -43,7 +43,8 @@ public class WebSocketClient {
     public WebSocketClient(String url, WssHandler handler) {
         Objects.requireNonNull(url, "url");
         Objects.requireNonNull(handler, "handler");
-        this.channel = ChannelGenerator.id();
+
+        this.channel = WssChannelGenerator.id();
         this.url = url;
         this.handler = handler;
         this.lock = new Object();
@@ -145,11 +146,11 @@ public class WebSocketClient {
         }
     }
 
-    public String getChannel() {
+    public String channel() {
         return channel;
     }
 
-    public boolean isConnected() {
+    public boolean connected() {
         return connected;
     }
 

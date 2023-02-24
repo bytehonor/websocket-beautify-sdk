@@ -3,39 +3,31 @@ package com.bytehonor.sdk.beautify.websocket.channel;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 
-public class ChannelGenerator {
+public class WssChannelGenerator {
 
     /** 数字与字母字典 */
-    private static final char[] LETTER_AND_DIGIT = ("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
-            .toCharArray();
+    private static final char[] LETTER_AND_DIGIT = ("0123456789abcdefghijklmnopqrstuvwxyz").toCharArray();
 
     /** 数字与字母字典长度 */
     private static final int LETTER_AND_DIGIT_LENGTH = LETTER_AND_DIGIT.length;
 
-    private static final char SPL = '-';
+    private static final String PREFIX = "wss-channel-";
 
     private final AtomicLong atomic = new AtomicLong(0);
 
-    private final String prefix;
-
-    private ChannelGenerator() {
-        this.prefix = getPrefix();
-    }
-
-    private String getPrefix() {
-        return new StringBuilder().append("WS-").append(string(6)).append(SPL).toString();
+    private WssChannelGenerator() {
     }
 
     private String getId() {
         long val = atomic.incrementAndGet();
-        return new StringBuilder().append(prefix).append(val).toString();
+        return new StringBuilder().append(PREFIX).append(val).toString();
     }
 
     private static class LazyHolder {
-        private static ChannelGenerator SINGLE = new ChannelGenerator();
+        private static WssChannelGenerator SINGLE = new WssChannelGenerator();
     }
 
-    private static ChannelGenerator self() {
+    private static WssChannelGenerator self() {
         return LazyHolder.SINGLE;
     }
 
