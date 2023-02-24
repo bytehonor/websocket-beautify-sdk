@@ -4,6 +4,10 @@ import java.util.Objects;
 
 import com.bytehonor.sdk.beautify.websocket.exception.WebSocketBeautifyException;
 
+/**
+ * @author lijianqiang
+ *
+ */
 public class WebSocketSender {
 
     public static void send(String channel, String text) {

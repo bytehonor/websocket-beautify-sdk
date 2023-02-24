@@ -3,6 +3,10 @@ package com.bytehonor.sdk.beautify.websocket.channel;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 
+/**
+ * @author lijianqiang
+ *
+ */
 public class WssChannelGenerator {
 
     /** 数字与字母字典 */

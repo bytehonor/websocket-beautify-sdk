@@ -1,5 +1,9 @@
 package com.bytehonor.sdk.beautify.websocket.handler;
 
+/**
+ * @author lijianqiang
+ *
+ */
 public interface WssHandler {
 
     public void onOpen(String channel);

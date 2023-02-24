@@ -6,7 +6,7 @@ package com.bytehonor.sdk.beautify.websocket.exception;
  */
 public class WebSocketBeautifyException extends RuntimeException {
 
-    private static final long serialVersionUID = -4424438025889240187L;
+    private static final long serialVersionUID = -4363592855146433554L;
 
     public WebSocketBeautifyException() {
         super();

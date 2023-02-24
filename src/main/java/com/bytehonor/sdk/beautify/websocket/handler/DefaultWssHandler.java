@@ -3,6 +3,10 @@ package com.bytehonor.sdk.beautify.websocket.handler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * @author lijianqiang
+ *
+ */
 public class DefaultWssHandler implements WssHandler {
 
     private static final Logger LOG = LoggerFactory.getLogger(DefaultWssHandler.class);

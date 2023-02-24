@@ -8,6 +8,10 @@ import org.apache.commons.compress.compressors.deflate64.Deflate64CompressorInpu
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * @author lijianqiang
+ *
+ */
 public class WssUtils {
 
     private static final Logger LOG = LoggerFactory.getLogger(WssUtils.class);
