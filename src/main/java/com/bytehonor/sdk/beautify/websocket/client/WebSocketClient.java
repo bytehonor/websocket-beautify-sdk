@@ -119,14 +119,14 @@ public final class WebSocketClient {
     }
 
     public void send(String text) {
-        if (null != socket && connected) {
-            LOG.info("send text:{}", text);
+        if (connected) {
+            LOG.info("send channel:{}, text:{}", channel, text);
             socket.send(text);
             return;
         }
-        LOG.error("send failed, disconnect channel:{}", channel);
+        LOG.error("send failed, channel:{} disconnected, text:{}", channel, text);
         connected = false;
-        throw new WebSocketBeautifyException("send failed, disconnect channel:" + channel);
+        throw new WebSocketBeautifyException("send failed, disconnected channel:" + channel);
     }
 
     /**
