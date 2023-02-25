@@ -84,7 +84,7 @@ public final class WebSocketClient {
 
             @Override
             public void onMessage(WebSocket webSocket, String text) {
-                LOG.debug("onMessage channel:{}, msg:{}", channel, text);
+                // LOG.debug("onMessage channel:{}, msg:{}", channel, text);
                 handler.onMessage(WssMessage.of(channel, text));
             }
 
