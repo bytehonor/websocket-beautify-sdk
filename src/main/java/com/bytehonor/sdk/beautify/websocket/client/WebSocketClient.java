@@ -9,6 +9,7 @@ import com.bytehonor.sdk.beautify.websocket.channel.WssChannelGenerator;
 import com.bytehonor.sdk.beautify.websocket.exception.WebSocketBeautifyException;
 import com.bytehonor.sdk.beautify.websocket.handler.DefaultWssHandler;
 import com.bytehonor.sdk.beautify.websocket.handler.WssHandler;
+import com.bytehonor.sdk.beautify.websocket.model.WssMessage;
 import com.bytehonor.sdk.beautify.websocket.util.WssUtils;
 
 import okhttp3.OkHttpClient;
@@ -86,7 +87,7 @@ public final class WebSocketClient {
                 if (LOG.isDebugEnabled()) {
                     LOG.debug("onMessage msg:{}", text);
                 }
-                handler.onMessage(channel, text);
+                handler.onMessage(WssMessage.of(channel, text));
             }
 
             @Override
