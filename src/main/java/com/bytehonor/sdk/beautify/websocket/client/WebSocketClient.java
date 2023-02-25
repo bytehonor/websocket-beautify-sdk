@@ -77,29 +77,27 @@ public final class WebSocketClient {
         socket = client.newWebSocket(request, new WebSocketListener() {
             @Override
             public void onOpen(WebSocket webSocket, Response response) {
-                LOG.info("onOpen, channel:{}, message:{}", channel, response.message());
+                LOG.debug("onOpen, channel:{}, message:{}", channel, response.message());
                 connected = true;
                 handler.onOpen(channel);
             }
 
             @Override
             public void onMessage(WebSocket webSocket, String text) {
-                if (LOG.isDebugEnabled()) {
-                    LOG.debug("onMessage msg:{}", text);
-                }
+                LOG.debug("onMessage channel:{}, msg:{}", channel, text);
                 handler.onMessage(WssMessage.of(channel, text));
             }
 
             @Override
             public void onClosing(WebSocket webSocket, int code, String reason) {
-                LOG.info("onClosing, channel:{}, code:{}, reason:{}", channel, code, reason);
+                LOG.warn("onClosing, channel:{}, code:{}, reason:{}", channel, code, reason);
                 connected = false;
                 webSocket.close(NORMAL_CLOSURE_STATUS, "Long time not to send and receive messages! ");
             }
 
             @Override
             public void onClosed(WebSocket webSocket, int code, String reason) {
-                LOG.info("onClosed, channel:{}, code:{}, reason:{}", channel, code, reason);
+                LOG.warn("onClosed, channel:{}, code:{}, reason:{}", channel, code, reason);
                 connected = false;
                 handler.onClosed(channel);
             }
@@ -114,7 +112,7 @@ public final class WebSocketClient {
             @Override
             public void onMessage(WebSocket webSocket, ByteString bytes) {
                 String src = WssUtils.uncompress(bytes.toByteArray());
-                LOG.info("onMessage bytes:{}", src);
+                LOG.warn("onMessage bytes:{}", src);
             }
         });
     }
