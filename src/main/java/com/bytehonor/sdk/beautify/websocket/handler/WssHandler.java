@@ -8,12 +8,12 @@ import com.bytehonor.sdk.beautify.websocket.model.WssMessage;
  */
 public interface WssHandler {
 
-    public void onOpen(String channel);
+    public void onOpen(String stamp);
 
     public void onMessage(WssMessage message);
 
-    public void onClosed(String channel);
+    public void onClosed(String stamp);
 
-    public void onFailure(String channel, Throwable t);
+    public void onFailure(String stamp, Throwable t);
 
 }

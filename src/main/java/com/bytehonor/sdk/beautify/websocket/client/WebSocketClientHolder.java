@@ -27,26 +27,26 @@ public final class WebSocketClientHolder {
         return LazyHolder.SINGLE;
     }
 
-    private void doPut(String channel, WebSocketClient client) {
-        Objects.requireNonNull(channel, "channel");
+    private void doPut(String stamp, WebSocketClient client) {
+        Objects.requireNonNull(stamp, "stamp");
         Objects.requireNonNull(client, "client");
 
-        this.map.put(channel, client);
+        this.map.put(stamp, client);
     }
 
-    private WebSocketClient doGet(String channel) {
-        Objects.requireNonNull(channel, "channel");
+    private WebSocketClient doGet(String stamp) {
+        Objects.requireNonNull(stamp, "stamp");
 
-        return this.map.get(channel);
+        return this.map.get(stamp);
     }
 
-    private void doRemove(String channel) {
-        Objects.requireNonNull(channel, "channel");
+    private void doRemove(String stamp) {
+        Objects.requireNonNull(stamp, "stamp");
 
-        this.map.remove(channel);
+        this.map.remove(stamp);
     }
 
-    private List<String> doChannels() {
+    private List<String> doStamps() {
         List<String> list = new ArrayList<String>();
         for (Entry<String, WebSocketClient> entry : map.entrySet()) {
             list.add(entry.getKey());
@@ -54,19 +54,19 @@ public final class WebSocketClientHolder {
         return list;
     }
 
-    public static void put(String channel, WebSocketClient client) {
-        self().doPut(channel, client);
+    public static void put(String stamp, WebSocketClient client) {
+        self().doPut(stamp, client);
     }
 
-    public static WebSocketClient get(String channel) {
-        return self().doGet(channel);
+    public static WebSocketClient get(String stamp) {
+        return self().doGet(stamp);
     }
 
-    public static void remove(String channel) {
-        self().doRemove(channel);
+    public static void remove(String stamp) {
+        self().doRemove(stamp);
     }
 
-    public static List<String> channels() {
-        return self().doChannels();
+    public static List<String> stamps() {
+        return self().doStamps();
     }
 }

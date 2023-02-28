@@ -5,11 +5,11 @@ import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.bytehonor.sdk.beautify.websocket.channel.WssChannelGenerator;
 import com.bytehonor.sdk.beautify.websocket.exception.WebSocketBeautifyException;
 import com.bytehonor.sdk.beautify.websocket.handler.DefaultWssHandler;
 import com.bytehonor.sdk.beautify.websocket.handler.WssHandler;
 import com.bytehonor.sdk.beautify.websocket.model.WssMessage;
+import com.bytehonor.sdk.beautify.websocket.stamp.WssStampGenerator;
 import com.bytehonor.sdk.beautify.websocket.util.WssUtils;
 
 import okhttp3.OkHttpClient;
@@ -29,7 +29,7 @@ public final class WebSocketClient {
 
     private static final int NORMAL_CLOSURE_STATUS = 1000;
 
-    private final String channel;
+    private final String stamp;
     private final String url;
     private final WssHandler handler;
     private WebSocket socket = null;
@@ -45,11 +45,11 @@ public final class WebSocketClient {
         Objects.requireNonNull(url, "url");
         Objects.requireNonNull(handler, "handler");
 
-        this.channel = WssChannelGenerator.id();
+        this.stamp = WssStampGenerator.id();
         this.url = url;
         this.handler = handler;
         this.lock = new Object();
-        WebSocketClientHolder.put(this.channel, this);
+        WebSocketClientHolder.put(this.stamp, this);
     }
 
     /**
@@ -58,11 +58,11 @@ public final class WebSocketClient {
      */
     public void connect() {
         if (connected) {
-            LOG.warn("connect already, channel:{}, url:{}", channel, url);
+            LOG.warn("connect already, stamp:{}, url:{}", stamp, url);
             return;
         }
 
-        LOG.info("connect begin, channel:{}, url:{}", channel, url);
+        LOG.info("connect begin, stamp:{}, url:{}", stamp, url);
 
         synchronized (lock) {
             doConnect();
@@ -77,36 +77,36 @@ public final class WebSocketClient {
         socket = client.newWebSocket(request, new WebSocketListener() {
             @Override
             public void onOpen(WebSocket webSocket, Response response) {
-                LOG.debug("onOpen, channel:{}, message:{}", channel, response.message());
+                LOG.debug("onOpen, stamp:{}, message:{}", stamp, response.message());
                 connected = true;
-                handler.onOpen(channel);
+                handler.onOpen(stamp);
             }
 
             @Override
             public void onMessage(WebSocket webSocket, String text) {
-                // LOG.debug("onMessage channel:{}, msg:{}", channel, text);
-                handler.onMessage(WssMessage.of(channel, text));
+                // LOG.debug("onMessage stamp:{}, msg:{}", stamp, text);
+                handler.onMessage(WssMessage.of(stamp, text));
             }
 
             @Override
             public void onClosing(WebSocket webSocket, int code, String reason) {
-                LOG.warn("onClosing, channel:{}, code:{}, reason:{}", channel, code, reason);
+                LOG.warn("onClosing, stamp:{}, code:{}, reason:{}", stamp, code, reason);
                 connected = false;
                 webSocket.close(NORMAL_CLOSURE_STATUS, "Long time not to send and receive messages! ");
             }
 
             @Override
             public void onClosed(WebSocket webSocket, int code, String reason) {
-                LOG.warn("onClosed, channel:{}, code:{}, reason:{}", channel, code, reason);
+                LOG.warn("onClosed, stamp:{}, code:{}, reason:{}", stamp, code, reason);
                 connected = false;
-                handler.onClosed(channel);
+                handler.onClosed(stamp);
             }
 
             @Override
             public void onFailure(WebSocket webSocket, Throwable t, Response response) {
-                LOG.error("onFailure, channel:{}, error:{}", channel, t.getMessage());
+                LOG.error("onFailure, stamp:{}, error:{}", stamp, t.getMessage());
                 connected = false;
-                handler.onFailure(channel, t);
+                handler.onFailure(stamp, t);
             }
 
             @Override
@@ -119,13 +119,13 @@ public final class WebSocketClient {
 
     public void send(String text) {
         if (connected) {
-            LOG.info("send channel:{}, text:{}", channel, text);
+            LOG.info("send stamp:{}, text:{}", stamp, text);
             socket.send(text);
             return;
         }
-        LOG.error("send failed, channel:{} disconnected, text:{}", channel, text);
+        LOG.error("send failed, stamp:{} disconnected, text:{}", stamp, text);
         connected = false;
-        throw new WebSocketBeautifyException("send failed, disconnected channel:" + channel);
+        throw new WebSocketBeautifyException("send failed, disconnected stamp:" + stamp);
     }
 
     /**
@@ -135,19 +135,19 @@ public final class WebSocketClient {
         if (connected == false) {
             return;
         }
-        LOG.info("close channel:{}", channel);
+        LOG.info("close stamp:{}", stamp);
         connected = false;
         if (null != socket) {
             try {
                 socket.close(NORMAL_CLOSURE_STATUS, "User close connect !!!");
             } catch (Exception e) {
-                LOG.error("close channel:{} error", channel, e);
+                LOG.error("close stamp:{} error", stamp, e);
             }
         }
     }
 
-    public String channel() {
-        return channel;
+    public String stamp() {
+        return stamp;
     }
 
     public boolean connected() {

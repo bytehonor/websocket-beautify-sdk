@@ -10,15 +10,15 @@ import com.bytehonor.sdk.beautify.websocket.exception.WebSocketBeautifyException
  */
 public class WebSocketSender {
 
-    public static void send(String channel, String text) {
-        Objects.requireNonNull(channel, "channel");
+    public static void send(String stamp, String text) {
+        Objects.requireNonNull(stamp, "stamp");
         if (text == null || text.isEmpty()) {
             return;
         }
 
-        WebSocketClient client = WebSocketClientHolder.get(channel);
+        WebSocketClient client = WebSocketClientHolder.get(stamp);
         if (client == null) {
-            throw new WebSocketBeautifyException("no client, channel:" + channel);
+            throw new WebSocketBeautifyException("no client, stamp:" + stamp);
         }
         client.send(text);
     }

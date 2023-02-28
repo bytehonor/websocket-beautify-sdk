@@ -14,25 +14,23 @@ public class DefaultWssHandler implements WssHandler {
     private static final Logger LOG = LoggerFactory.getLogger(DefaultWssHandler.class);
 
     @Override
-    public void onOpen(String channel) {
-        LOG.info("WSS onOpen channel:{}", channel);
+    public void onOpen(String stamp) {
+        LOG.info("WSS onOpen stamp:{}", stamp);
     }
-    
+
     @Override
     public void onMessage(WssMessage message) {
-        LOG.info("WSS onMessage, channel:{}, text:{}", message.getChannel(), message.getText());
+        LOG.info("WSS onMessage, stamp:{}, text:{}", message.getStamp(), message.getText());
     }
 
     @Override
-    public void onClosed(String channel) {
-        LOG.warn("WSS onClosed, channel:{}", channel);
+    public void onClosed(String stamp) {
+        LOG.warn("WSS onClosed, stamp:{}", stamp);
     }
 
     @Override
-    public void onFailure(String channel, Throwable t) {
-        LOG.error("WSS onFailure channel:{}, error", channel, t);
+    public void onFailure(String stamp, Throwable t) {
+        LOG.error("WSS onFailure stamp:{}, error", stamp, t);
     }
-
-    
 
 }

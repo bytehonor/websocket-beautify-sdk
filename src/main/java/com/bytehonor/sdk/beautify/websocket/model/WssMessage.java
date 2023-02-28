@@ -6,23 +6,23 @@ public class WssMessage implements Serializable {
 
     private static final long serialVersionUID = -2054523646084372103L;
 
-    private String channel;
+    private String stamp;
 
     private String text;
 
-    public static WssMessage of(String channel, String text) {
+    public static WssMessage of(String stamp, String text) {
         WssMessage model = new WssMessage();
-        model.setChannel(channel);
+        model.setStamp(stamp);
         model.setText(text);
         return model;
     }
 
-    public String getChannel() {
-        return channel;
+    public String getStamp() {
+        return stamp;
     }
 
-    public void setChannel(String channel) {
-        this.channel = channel;
+    public void setStamp(String stamp) {
+        this.stamp = stamp;
     }
 
     public String getText() {

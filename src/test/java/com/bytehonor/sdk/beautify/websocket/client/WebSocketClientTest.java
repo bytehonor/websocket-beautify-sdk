@@ -42,24 +42,4 @@ public class WebSocketClientTest {
         }
     }
 
-//    @Test
-//    public void testConnect() {
-//        // 创建一个list集合，添加要订阅的频道名称
-//
-////        CLIENT.subscribe(OkexWssPublicChannelFactory.instrumentsAll());
-////        CLIENT.subscribe(OkxWssPublicChannelUtils.tickers("BTC-USDT"));
-//        // 为保证测试方法不停，需要让线程延迟
-//        int i = 0;
-//        while (true) {
-//            try {
-//                Thread.sleep(1000L);
-//            } catch (final Exception e) {
-//                LOG.error("sleep", e);
-//            }
-//            if (i > 120) {
-//                break;
-//            }
-//        }
-//    }
-
 }
