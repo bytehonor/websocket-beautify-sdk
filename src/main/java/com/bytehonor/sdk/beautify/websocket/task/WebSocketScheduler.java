@@ -5,12 +5,16 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import org.springframework.scheduling.concurrent.CustomizableThreadFactory;
+
 public final class WebSocketScheduler {
 
-    private final ScheduledExecutorService service;
+    private static final String NAMED = "web-socket-scheduler-";
+
+    private final ScheduledExecutorService executor;
 
     private WebSocketScheduler() {
-        service = Executors.newSingleThreadScheduledExecutor();
+        executor = Executors.newScheduledThreadPool(1, new CustomizableThreadFactory(NAMED));
     }
 
     private static class LazyHolder {
@@ -28,6 +32,6 @@ public final class WebSocketScheduler {
     private void doSchedule(Runnable command, long delayMillis, long periodMillis) {
         Objects.requireNonNull(command, "command");
         // 第二个参数为首次执行的延时时间，第三个参数为定时执行的间隔时间
-        service.scheduleAtFixedRate(command, delayMillis, periodMillis, TimeUnit.MILLISECONDS);
+        executor.scheduleAtFixedRate(command, delayMillis, periodMillis, TimeUnit.MILLISECONDS);
     }
 }
