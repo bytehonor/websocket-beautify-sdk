@@ -39,7 +39,7 @@ public final class WebSocketClient {
 
     private final Object lock;
     private final Map<String, String> headers;
-    
+
     public WebSocketClient(String url) {
         this(url, new DefaultWssHandler());
     }
@@ -82,36 +82,28 @@ public final class WebSocketClient {
         socket = client.newWebSocket(request, new WebSocketListener() {
             @Override
             public void onOpen(WebSocket webSocket, Response response) {
-                LOG.debug("onOpen, stamp:{}, message:{}", stamp, response.message());
-                connected = true;
-                handler.onOpen(stamp);
+                handleOpen(response.message());
             }
 
             @Override
             public void onMessage(WebSocket webSocket, String text) {
-                // LOG.debug("onMessage stamp:{}, msg:{}", stamp, text);
-                handler.onMessage(WssMessage.of(stamp, text));
+                handleMessage(text);
             }
 
             @Override
             public void onClosing(WebSocket webSocket, int code, String reason) {
-                LOG.warn("onClosing, stamp:{}, code:{}, reason:{}", stamp, code, reason);
-                connected = false;
                 webSocket.close(NORMAL_CLOSURE_STATUS, "Long time not to send and receive messages! ");
+                handleClosing(code, reason);
             }
 
             @Override
             public void onClosed(WebSocket webSocket, int code, String reason) {
-                LOG.warn("onClosed, stamp:{}, code:{}, reason:{}", stamp, code, reason);
-                connected = false;
-                handler.onClosed(stamp);
+                handleClosed(code, reason);
             }
 
             @Override
             public void onFailure(WebSocket webSocket, Throwable t, Response response) {
-                LOG.error("onFailure, stamp:{}, error:{}", stamp, t.getMessage());
-                connected = false;
-                handler.onFailure(stamp, t);
+                handleFailure(t);
             }
 
             @Override
@@ -120,6 +112,46 @@ public final class WebSocketClient {
                 LOG.warn("onMessage bytes:{}", src);
             }
         });
+    }
+
+    private void handleOpen(String message) {
+        LOG.debug("handleOpen, stamp:{}, message:{}", stamp, message);
+        connected = true;
+        if (handler == null) {
+            return;
+        }
+        handler.onOpen(stamp);
+    }
+
+    private void handleMessage(String text) {
+        // LOG.debug("handleMessage stamp:{}, msg:{}", stamp, text);
+        if (handler == null) {
+            return;
+        }
+        handler.onMessage(WssMessage.of(stamp, text));
+    }
+
+    private void handleClosed(int code, String reason) {
+        LOG.warn("handleClosed, stamp:{}, code:{}, reason:{}", stamp, code, reason);
+        connected = false;
+        if (handler == null) {
+            return;
+        }
+        handler.onClosed(stamp);
+    }
+
+    private void handleClosing(int code, String reason) {
+        LOG.warn("handleClosing, stamp:{}, code:{}, reason:{}", stamp, code, reason);
+        connected = false;
+    }
+
+    private void handleFailure(Throwable t) {
+        LOG.error("handleFailure, stamp:{}, error:{}", stamp, t.getMessage());
+        connected = false;
+        if (handler == null) {
+            return;
+        }
+        handler.onFailure(stamp, t);
     }
 
     public void send(String text) {
