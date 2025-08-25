@@ -11,19 +11,19 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author lijianqiang
  *
  */
-public final class WebSocketClientHolder {
+public final class WebSocketHolder {
 
     private final Map<String, WebSocketClient> map;
 
-    private WebSocketClientHolder() {
+    private WebSocketHolder() {
         this.map = new ConcurrentHashMap<String, WebSocketClient>();
     }
 
     private static class LazyHolder {
-        private static WebSocketClientHolder SINGLE = new WebSocketClientHolder();
+        private static WebSocketHolder SINGLE = new WebSocketHolder();
     }
 
-    private static WebSocketClientHolder self() {
+    private static WebSocketHolder self() {
         return LazyHolder.SINGLE;
     }
 

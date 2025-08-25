@@ -16,7 +16,7 @@ public class WebSocketSender {
             return;
         }
 
-        WebSocketClient client = WebSocketClientHolder.get(stamp);
+        WebSocketClient client = WebSocketHolder.get(stamp);
         if (client == null) {
             throw new WebSocketBeautifyException("no client, stamp:" + stamp);
         }

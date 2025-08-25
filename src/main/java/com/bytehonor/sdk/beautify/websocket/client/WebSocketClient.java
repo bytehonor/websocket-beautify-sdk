@@ -1,5 +1,6 @@
 package com.bytehonor.sdk.beautify.websocket.client;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -25,7 +26,9 @@ import okio.ByteString;
  * @author lijianqiang
  *
  */
-public final class WebSocketClient {
+public final class WebSocketClient implements Serializable {
+
+    private static final long serialVersionUID = 277615403374585374L;
 
     private static final Logger LOG = LoggerFactory.getLogger(WebSocketClient.class);
 
@@ -53,7 +56,7 @@ public final class WebSocketClient {
         this.handler = handler;
         this.lock = new Object();
         this.headers = new HashMap<String, String>();
-        WebSocketClientHolder.put(this.stamp, this);
+        WebSocketHolder.put(this.stamp, this);
     }
 
     /**
