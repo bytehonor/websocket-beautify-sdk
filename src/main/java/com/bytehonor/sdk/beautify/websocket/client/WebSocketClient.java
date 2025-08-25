@@ -1,5 +1,7 @@
 package com.bytehonor.sdk.beautify.websocket.client;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 import org.slf4j.Logger;
@@ -36,7 +38,8 @@ public final class WebSocketClient {
     private boolean connected = false;
 
     private final Object lock;
-
+    private final Map<String, String> headers;
+    
     public WebSocketClient(String url) {
         this(url, new DefaultWssHandler());
     }
@@ -49,6 +52,7 @@ public final class WebSocketClient {
         this.url = url;
         this.handler = handler;
         this.lock = new Object();
+        this.headers = new HashMap<String, String>();
         WebSocketClientHolder.put(this.stamp, this);
     }
 
@@ -72,8 +76,9 @@ public final class WebSocketClient {
     private void doConnect() {
         close();
 
-        Request request = new Request.Builder().url(url).build();
-        OkHttpClient client = OkHttpClientBuilder.build();
+        // new Request.Builder().url(url).build();
+        Request request = OkHttpClientBuilder.request(url, headers);
+        OkHttpClient client = OkHttpClientBuilder.client();
         socket = client.newWebSocket(request, new WebSocketListener() {
             @Override
             public void onOpen(WebSocket webSocket, Response response) {
