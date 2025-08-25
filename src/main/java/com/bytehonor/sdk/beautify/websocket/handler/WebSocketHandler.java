@@ -6,7 +6,7 @@ import com.bytehonor.sdk.beautify.websocket.model.WssMessage;
  * @author lijianqiang
  *
  */
-public interface WssHandler {
+public interface WebSocketHandler {
 
     public void onOpen(String stamp);
 

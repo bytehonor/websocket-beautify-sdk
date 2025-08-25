@@ -9,9 +9,9 @@ import com.bytehonor.sdk.beautify.websocket.model.WssMessage;
  * @author lijianqiang
  *
  */
-public class DefaultWssHandler implements WssHandler {
+public class DefaultWebSocketHandler implements WebSocketHandler {
 
-    private static final Logger LOG = LoggerFactory.getLogger(DefaultWssHandler.class);
+    private static final Logger LOG = LoggerFactory.getLogger(DefaultWebSocketHandler.class);
 
     @Override
     public void onOpen(String stamp) {

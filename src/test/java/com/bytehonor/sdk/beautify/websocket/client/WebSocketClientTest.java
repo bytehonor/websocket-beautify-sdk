@@ -12,7 +12,7 @@ public class WebSocketClientTest {
 
     @Test
     public void testConnect() {
-        WebSocketClient client = new WebSocketClient("wss://ws-api.binance.com:443/ws-api/v3");
+        WebSocketClient client = WebSocketClient.builder("wss://ws-api.binance.com:443/ws-api/v3").build();
         try {
             client.connect();
         } catch (Exception e) {

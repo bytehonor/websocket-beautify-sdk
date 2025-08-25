@@ -15,7 +15,7 @@ import okhttp3.Request;
  */
 public class OkHttpClientBuilder {
 
-    private static final int MAX_IDLE = 10;
+    private static final int MAX_IDLE = 5;
 
     private static final int CONNECT_POOL_MAX_TOTAL = 1024;
 

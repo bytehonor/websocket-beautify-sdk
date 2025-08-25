@@ -9,8 +9,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.bytehonor.sdk.beautify.websocket.exception.WebSocketBeautifyException;
-import com.bytehonor.sdk.beautify.websocket.handler.DefaultWssHandler;
-import com.bytehonor.sdk.beautify.websocket.handler.WssHandler;
+import com.bytehonor.sdk.beautify.websocket.handler.DefaultWebSocketHandler;
+import com.bytehonor.sdk.beautify.websocket.handler.WebSocketHandler;
 import com.bytehonor.sdk.beautify.websocket.model.WssMessage;
 import com.bytehonor.sdk.beautify.websocket.stamp.WssStampGenerator;
 import com.bytehonor.sdk.beautify.websocket.util.WssUtils;
@@ -36,20 +36,16 @@ public final class WebSocketClient implements Serializable {
 
     private final String stamp;
     private final String url;
-    private final WssHandler handler;
+    private final WebSocketHandler handler;
+    
     private WebSocket socket = null;
     private boolean connected = false;
 
     private final Object lock;
     private final Map<String, String> headers;
 
-    public WebSocketClient(String url) {
-        this(url, new DefaultWssHandler());
-    }
-
-    public WebSocketClient(String url, WssHandler handler) {
+    private WebSocketClient(String url, WebSocketHandler handler) {
         Objects.requireNonNull(url, "url");
-        Objects.requireNonNull(handler, "handler");
 
         this.stamp = WssStampGenerator.id();
         this.url = url;
@@ -157,6 +153,15 @@ public final class WebSocketClient implements Serializable {
         handler.onFailure(stamp, t);
     }
 
+    private void addHeader(String key, String value) {
+        Objects.requireNonNull(key, "key");
+
+        if (value == null || value.isEmpty()) {
+            return;
+        }
+        this.headers.put(key, value);
+    }
+
     public void send(String text) {
         if (connected) {
             LOG.info("send stamp:{}, text:{}", stamp, text);
@@ -194,4 +199,30 @@ public final class WebSocketClient implements Serializable {
         return connected;
     }
 
+    public static Builder builder(String url, WebSocketHandler handler) {
+        return new Builder(url, handler);
+    }
+    
+    public static Builder builder(String url) {
+        return new Builder(url, new DefaultWebSocketHandler());
+    }
+
+    public static final class Builder {
+
+        private final WebSocketClient client;
+
+        private Builder(String url, WebSocketHandler handler) {
+            this.client = new WebSocketClient(url, handler);
+        }
+
+        public Builder header(String key, String value) {
+            this.client.addHeader(key, value);
+            return this;
+        }
+
+        public WebSocketClient build() {
+            return client;
+        }
+
+    }
 }
