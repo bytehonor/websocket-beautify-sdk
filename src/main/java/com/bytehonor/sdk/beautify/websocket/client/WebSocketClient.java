@@ -13,7 +13,7 @@ import com.bytehonor.sdk.beautify.websocket.handler.DefaultWebSocketHandler;
 import com.bytehonor.sdk.beautify.websocket.handler.WebSocketHandler;
 import com.bytehonor.sdk.beautify.websocket.model.WssMessage;
 import com.bytehonor.sdk.beautify.websocket.stamp.WssStampGenerator;
-import com.bytehonor.sdk.beautify.websocket.util.WssUtils;
+import com.bytehonor.sdk.beautify.websocket.util.WssCompressKit;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -107,7 +107,7 @@ public final class WebSocketClient implements Serializable {
 
             @Override
             public void onMessage(WebSocket webSocket, ByteString bytes) {
-                String src = WssUtils.uncompress(bytes.toByteArray());
+                String src = WssCompressKit.uncompress(bytes.toByteArray());
                 LOG.warn("onMessage bytes:{}", src);
             }
         });

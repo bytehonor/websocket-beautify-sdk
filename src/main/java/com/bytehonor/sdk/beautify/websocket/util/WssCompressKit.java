@@ -12,13 +12,14 @@ import org.slf4j.LoggerFactory;
  * @author lijianqiang
  *
  */
-public class WssUtils {
+public class WssCompressKit {
 
-    private static final Logger LOG = LoggerFactory.getLogger(WssUtils.class);
+     private static final Logger LOG = LoggerFactory.getLogger(WssCompressKit.class);
 
     /**
      * 解压函数 Decompression function
-     *
+     * 
+     * api('org.apache.commons:commons-compress:1.28.0')
      * @param bytes
      * @return
      */

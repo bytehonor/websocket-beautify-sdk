@@ -4,7 +4,7 @@ import static org.junit.Assert.*;
 
 import org.junit.Test;
 
-public class WssUtilsTest {
+public class WssCompressKitTest {
 
     @Test
     public void test() {
