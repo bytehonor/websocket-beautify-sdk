@@ -13,7 +13,6 @@ import com.bytehonor.sdk.beautify.websocket.handler.DefaultWebSocketHandler;
 import com.bytehonor.sdk.beautify.websocket.handler.WebSocketHandler;
 import com.bytehonor.sdk.beautify.websocket.model.WssMessage;
 import com.bytehonor.sdk.beautify.websocket.stamp.WssStampGenerator;
-import com.bytehonor.sdk.beautify.websocket.util.WssCompressKit;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -37,7 +36,7 @@ public final class WebSocketClient implements Serializable {
     private final String stamp;
     private final String url;
     private final WebSocketHandler handler;
-    
+
     private WebSocket socket = null;
     private boolean connected = false;
 
@@ -107,8 +106,9 @@ public final class WebSocketClient implements Serializable {
 
             @Override
             public void onMessage(WebSocket webSocket, ByteString bytes) {
-                String src = WssCompressKit.uncompress(bytes.toByteArray());
-                LOG.warn("onMessage bytes:{}", src);
+//                String src = WssCompressKit.uncompress(bytes.toByteArray());
+//                LOG.warn("onMessage bytes:{}", src);
+                LOG.error("unsupport onMessage !!!");
             }
         });
     }
@@ -202,7 +202,7 @@ public final class WebSocketClient implements Serializable {
     public static Builder builder(String url, WebSocketHandler handler) {
         return new Builder(url, handler);
     }
-    
+
     public static Builder builder(String url) {
         return new Builder(url, new DefaultWebSocketHandler());
     }
