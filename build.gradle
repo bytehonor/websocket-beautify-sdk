@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.bytehonor.sdk'
-version = '0.3.1'
+version = '0.3.2'
 
 java {
     toolchain {
@@ -20,7 +20,7 @@ repositories {
 
 
 dependencies {
-    api 'org.springframework:spring-context:7.1.0'
+    api 'org.springframework:spring-context:7.1.1'
     api 'com.squareup.okhttp3:okhttp:5.5.1'
     api 'com.squareup.okhttp3:logging-interceptor:5.5.1'
     implementation 'org.slf4j:slf4j-api:2.0.20'
