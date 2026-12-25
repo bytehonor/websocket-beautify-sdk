@@ -1,4 +1,4 @@
-package com.bytehonor.sdk.beautify.websocket.model;
+package com.bytehonor.sdk.beautify.websocket.common.model;
 
 import java.io.Serializable;
 

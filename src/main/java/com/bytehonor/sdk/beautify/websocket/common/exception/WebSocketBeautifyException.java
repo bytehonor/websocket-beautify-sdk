@@ -1,6 +1,8 @@
-package com.bytehonor.sdk.beautify.websocket.exception;
+package com.bytehonor.sdk.beautify.websocket.common.exception;
 
 /**
+ * WebSocket SDK 统一异常。
+ *
  * @author lijianqiang
  *
  */
@@ -16,7 +18,11 @@ public class WebSocketBeautifyException extends RuntimeException {
         super(message);
     }
 
-    public WebSocketBeautifyException(Exception cause) {
+    public WebSocketBeautifyException(Throwable cause) {
         super(cause);
+    }
+
+    public WebSocketBeautifyException(String message, Throwable cause) {
+        super(message, cause);
     }
 }
